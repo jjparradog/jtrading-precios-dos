@@ -1,0 +1,39 @@
+# Medición de arbitraje entre exchanges: libros de órdenes públicos, sin claves. Solo mide.
+name: Arbitraje
+
+on:
+  schedule:
+    - cron: "40 * * * *"   # cada hora
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/arbitraje.yml"
+      - "datos/arbitraje.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arbitraje
+  cancel-in-progress: false
+
+jobs:
+  arbitraje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Medir diferencias entre exchanges
+        run: python datos/arbitraje.py
+      - name: Guardar
+        run: |
+          git config user.name "jtrading-datos"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add datos/historico/arbitraje.json datos/historico/arbitraje.csv
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Arbitraje $(date -u +%FT%H)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
