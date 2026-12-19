@@ -1,5 +1,4 @@
 # Precios de stablecoins: CoinGecko (coingecko.com), API pública sin clave.
-# Precios de stablecoins: CoinGecko (coingecko.com), API pública sin clave.
 name: Stablecoins
 
 on:
