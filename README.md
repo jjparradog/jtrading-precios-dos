@@ -39,3 +39,11 @@ precio por día, no velas. Tipos de cambio: Frankfurter (frankfurter.dev).
 `datos/historico/stablecoins.json`: precio de USDT, USDC y FDUSD frente a 1 USD, capitalización,
 cambio de 24 horas y precio diario de los últimos 90 días, cada 6 horas. Sirve para ver si una
 stablecoin se separa del dólar. Datos de [CoinGecko](https://www.coingecko.com).
+
+## Universo cripto y tendencias
+
+`datos/historico/universo.json`: las 25 criptomonedas que cumplen reglas fijas (entre las 100 de
+mayor capitalización, sin stablecoins ni fichas envueltas, volumen diario de 20 millones de USD o
+más y al menos 24 meses de velas en Binance) y las 10 que más subieron en 30 días fuera de ese
+grupo, marcadas "a prueba". Datos de [CoinGecko](https://www.coingecko.com) y del listado
+público de [Binance Vision](https://data.binance.vision) (solo se mira qué archivos existen).

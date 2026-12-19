@@ -1,0 +1,39 @@
+# Universo cripto: CoinGecko (coingecko.com) y Binance Vision (data.binance.vision), solo datos públicos.
+name: Universo cripto
+
+on:
+  schedule:
+    - cron: "45 12 * * *"   # 7:45 am en Bogotá
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/universo.yml"
+      - "datos/universo.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: universo
+  cancel-in-progress: false
+
+jobs:
+  universo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Armar universo y tendencias
+        run: python datos/universo.py
+      - name: Guardar
+        run: |
+          git config user.name "jtrading-datos"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add datos/historico/universo.json
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Universo $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
