@@ -1,0 +1,40 @@
+# Avisos públicos de reguladores (Superfinanciera, SEC, CFTC, CNMV, ESMA), una vez al día.
+# Solo lee páginas públicas, respeta robots.txt y no usa claves.
+name: Alertas de reguladores
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # 7 am en Bogotá
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/alertas.yml"
+      - "datos/alertas.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alertas
+  cancel-in-progress: false
+
+jobs:
+  alertas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer avisos
+        run: python datos/alertas.py
+      - name: Guardar
+        run: |
+          git config user.name "jtrading-datos"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add datos/historico/alertas.json
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Alertas $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done

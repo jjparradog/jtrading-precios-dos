@@ -19,3 +19,10 @@ The New York Fed is not responsible for publication of the EFFR by this reposito
 particular republication, and has no liability for your use. Fuente gratuita: https://www.newyorkfed.org/markets/reference-rates/effr
 
 Este repositorio no está afiliado a la Fed de Nueva York, a la Reserva Federal de St. Louis ni a Coinbase.
+
+## Avisos de reguladores
+
+`datos/historico/alertas.json`: fecha, fuente, país, título y enlace de los avisos públicos más
+recientes de la Superfinanciera (Colombia), la SEC y la CFTC (EE.UU.), la CNMV (España) y la ESMA
+(Unión Europea). Se leen una vez al día de sus páginas públicas, respetando robots.txt. Los
+avisos son de cada regulador; aquí solo se guarda el título y el enlace a la fuente.
