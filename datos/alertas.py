@@ -19,7 +19,9 @@ POR_FUENTE = 8
 
 FUENTES = [
     {"id": "superfinanciera", "nombre": "Superfinanciera", "pais": "Colombia",
-     "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Publicaciones&id=10082419"},
+     "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Publicaciones&id=10115711",
+     "otras": ["https://www.superfinanciera.gov.co/loader.php?lServicio=Publicaciones&id=10097527",
+               "https://www.superfinanciera.gov.co/loader.php?lServicio=Publicaciones&id=10115238"]},
     {"id": "sec", "nombre": "SEC (investor.gov)", "pais": "EE.UU.",
      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins"},
     {"id": "cftc", "nombre": "CFTC", "pais": "EE.UU.",
@@ -114,6 +116,28 @@ class Lector(HTMLParser):
             self.dentro["txt"].append(data)
 
 
+def por_texto(pagina, base):
+    """Avisos que son líneas de texto con fecha, sin enlace propio (algunos listados)."""
+    lec = Lector()
+    lec.feed(pagina.replace("<br", "\n<br").replace("</tr>", "\n</tr>").replace("</li>", "\n</li>").replace("</p>", "\n</p>").replace("</td>", " </td>").replace("</span>", " </span>"))
+    out, vistos = [], set()
+    for linea in "".join(lec.texto).split("\n"):
+        linea = " ".join(linea.split())
+        if not (25 <= len(linea) <= 300):
+            continue
+        f = _fechas(linea)
+        if not f:
+            continue
+        titulo = (linea[:f[0][0]] + linea[f[0][0]:].split(" ", 3)[-1] if f[0][0] > 15 else linea).strip(" -·:")
+        titulo = re.sub(r"^\d{1,2}[/.-]\d{1,2}[/.-]20\d\d\s*", "", titulo)
+        if len(titulo) < 15 or titulo in vistos:
+            continue
+        vistos.add(titulo)
+        out.append({"fecha": f[0][1], "titulo": html.unescape(titulo)[:220], "url": base})
+    out.sort(key=lambda x: x["fecha"], reverse=True)
+    return out[:POR_FUENTE]
+
+
 def depurar(pagina, base):
     """Muestra en el registro qué enlaces vio el lector, para ajustar cuando una página cambia."""
     lec = Lector()
@@ -187,10 +211,19 @@ def main():
         try:
             if not permitido(f["url"]):
                 raise RuntimeError("robots.txt no permite leerla")
-            pagina = leer(f["url"])
-            got = extraer(pagina, f["url"])
+            got = []
+            for url in [f["url"]] + f.get("otras", []):
+                if not permitido(url):
+                    continue
+                pagina = leer(url)
+                nuevos = extraer(pagina, url) or por_texto(pagina, url)
+                if not nuevos:
+                    depurar(pagina, url)
+                got += nuevos
+                time.sleep(1)
+            vistos = set()
+            got = [g for g in sorted(got, key=lambda x: x["fecha"], reverse=True) if not (g["url"] + g["titulo"] in vistos or vistos.add(g["url"] + g["titulo"]))][:POR_FUENTE]
             if not got:
-                depurar(pagina, f["url"])
                 raise RuntimeError("la página cargó pero no encontré avisos con fecha (pudo cambiar de diseño)")
             for g in got:
                 items.append({**g, "fuente": f["nombre"], "pais": f["pais"]})
