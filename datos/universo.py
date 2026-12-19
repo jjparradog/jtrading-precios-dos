@@ -7,8 +7,8 @@ Reglas del universo (se aplican igual cada día):
   4. Par contra USDT en Binance con al menos 24 meses de velas diarias en Binance Vision.
   5. Se quedan las 25 primeras por capitalización.
 Criptos en tendencia: entre las 250 de mayor capitalización, fuera del universo, con capitalización
-de al menos 300 millones y volumen de al menos 10 millones de USD, las 10 que más subieron en
-30 días. Entran solo "a prueba": no tienen historia suficiente probada y pueden ser un bombeo.
+de al menos 300 millones, volumen de al menos 10 millones de USD y par vigente contra USDT en
+Binance, las 10 que más subieron en 30 días. Entran solo "a prueba": no tienen historia suficiente probada y pueden ser un bombeo.
 
 Solo lee datos públicos: la API de CoinGecko sin clave y el listado público de Binance Vision
 (solo se mira si existen los archivos, no se bajan). Escribe datos/historico/universo.json.
@@ -22,7 +22,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(AQUI, "historico", "universo.json")
 API = "https://api.coingecko.com/api/v3"
 S3 = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?prefix=data/spot/monthly/klines/{par}/1d/"
-EXCLUIR_CATEGORIAS = ["stablecoins", "wrapped-tokens", "liquid-staking-tokens", "bridged-tokens", "tokenized-gold"]
+EXCLUIR_CATEGORIAS = ["stablecoins", "wrapped-tokens", "liquid-staking-tokens", "bridged-tokens", "tokenized-gold", "real-world-assets-rwa"]
 EXCLUIR_NOMBRE = re.compile(r"wrapped|staked|bridged|liquid staking|\busd\b|tokenized", re.I)
 TOP_UNIVERSO, MIN_VOL, MIN_MESES, N_UNIVERSO = 100, 20e6, 24, 25
 TOP_TEND, MIN_CAP_TEND, MIN_VOL_TEND, N_TEND = 250, 300e6, 10e6, 10
@@ -52,12 +52,21 @@ def mercados(pagina, categoria=None):
 
 
 def meses_binance(sim):
+    """Meses de velas diarias del par contra USDT en Binance Vision. 0 si el par ya no se negocia
+    (el último mes guardado tiene más de dos meses): Binance Vision guarda también pares retirados."""
     par = f"{sim.upper()}USDT"
     try:
         xml = pedir(S3.format(par=par), crudo=True)
     except Exception:
         return None
-    return len(re.findall(r"<Key>[^<]+\.zip</Key>", xml))
+    meses = re.findall(r"<Key>[^<]+-(\d{4})-(\d{2})\.zip</Key>", xml)
+    if not meses:
+        return 0
+    a, m = max((int(x), int(y)) for x, y in meses)
+    hoy = datetime.now(timezone.utc)
+    if (hoy.year * 12 + hoy.month) - (a * 12 + m) > 2:
+        return 0
+    return len(meses)
 
 
 def main():
@@ -85,7 +94,7 @@ def main():
         meses = meses_binance(c["symbol"])
         f["meses_binance"] = meses
         if meses is None or meses < MIN_MESES:
-            fuera.append({**f, "por_que": "sin par USDT en Binance" if not meses else f"solo {meses} meses en Binance"})
+            fuera.append({**f, "por_que": "sin par USDT vigente en Binance" if not meses else f"solo {meses} meses en Binance"})
             continue
         universo.append(f)
         print("universo", f["simbolo"], meses, flush=True)
@@ -93,10 +102,15 @@ def main():
     cand = [fila(c) for c in limpio[:TOP_TEND] if c["id"] not in en_universo
             and (c.get("market_cap") or 0) >= MIN_CAP_TEND and (c.get("total_volume") or 0) >= MIN_VOL_TEND
             and c.get("price_change_percentage_30d_in_currency") is not None]
-    tendencia = sorted(cand, key=lambda x: -x["cambio_30d_pct"])[:N_TEND]
-    for t in tendencia:
+    tendencia = []
+    for t in sorted(cand, key=lambda x: -x["cambio_30d_pct"]):
+        if len(tendencia) >= N_TEND:
+            break
         t["meses_binance"] = meses_binance(t["simbolo"])
+        if not t["meses_binance"]:
+            continue   # solo las que hoy se negocian contra USDT en Binance
         t["estado"] = "a prueba"
+        tendencia.append(t)
     out = {"actualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "fuente": "CoinGecko y Binance Vision",
            "reglas": {"top_capitalizacion": TOP_UNIVERSO, "volumen_min_usd": MIN_VOL, "meses_min_binance": MIN_MESES, "cuantas": N_UNIVERSO,
                       "tendencia": {"top": TOP_TEND, "cap_min_usd": MIN_CAP_TEND, "volumen_min_usd": MIN_VOL_TEND, "cuantas": N_TEND}},
