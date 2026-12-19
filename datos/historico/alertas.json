@@ -1,0 +1,70 @@
+{
+ "actualizado": "2026-12-19T12:41:42+00:00",
+ "fuentes": {
+  "superfinanciera": {
+   "nombre": "Superfinanciera",
+   "pais": "Colombia",
+   "url": "https://www.superfinanciera.gov.co/publicaciones/10097510/sala-de-prensaadvertencias-y-medidas-administrativas-por-ejercicio-ilegal-de-actividad-financieraadvertencias-por-suplantacion-10097510/",
+   "ok": false,
+   "nota": "la página cargó pero no encontré avisos con fecha (pudo cambiar de diseño)"
+  },
+  "sec": {
+   "nombre": "SEC (investor.gov)",
+   "pais": "EE.UU.",
+   "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins",
+   "ok": false,
+   "nota": "la página cargó pero no encontré avisos con fecha (pudo cambiar de diseño)"
+  },
+  "cftc": {
+   "nombre": "CFTC",
+   "pais": "EE.UU.",
+   "url": "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/index.htm",
+   "ok": true,
+   "avisos": 4
+  },
+  "cnmv": {
+   "nombre": "CNMV",
+   "pais": "España",
+   "url": "https://www.cnmv.es/portal/advertencias?lang=es",
+   "ok": false,
+   "nota": "la página cargó pero no encontré avisos con fecha (pudo cambiar de diseño)"
+  },
+  "esma": {
+   "nombre": "ESMA",
+   "pais": "Unión Europea",
+   "url": "https://www.esma.europa.eu/investor-corner/warning-and-publications-investors",
+   "ok": false,
+   "nota": "la página cargó pero no encontré avisos con fecha (pudo cambiar de diseño)"
+  }
+ },
+ "avisos": [
+  {
+   "fecha": "2026-10-04",
+   "titulo": "Prediction Markets: You’ve Got Options",
+   "url": "https://www.cftc.gov/node/258641",
+   "fuente": "CFTC",
+   "pais": "EE.UU."
+  },
+  {
+   "fecha": "2026-05-03",
+   "titulo": "Government Imposter Scams",
+   "url": "https://www.cftc.gov/LearnAndProtect/pubs/node/258251",
+   "fuente": "CFTC",
+   "pais": "EE.UU."
+  },
+  {
+   "fecha": "2025-10-02",
+   "titulo": "Help Warn Others About Relationship Investment Scams",
+   "url": "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/DatingOrDefrauding.html",
+   "fuente": "CFTC",
+   "pais": "EE.UU."
+  },
+  {
+   "fecha": "2024-11-09",
+   "titulo": "Crypto Investment Scams: What You Should Know",
+   "url": "https://www.cftc.gov/LearnAndProtect/pubs/node/252531",
+   "fuente": "CFTC",
+   "pais": "EE.UU."
+  }
+ ]
+}
