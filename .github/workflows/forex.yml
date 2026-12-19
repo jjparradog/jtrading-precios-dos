@@ -1,0 +1,40 @@
+# Tipos de cambio diarios de Frankfurter (frankfurter.dev), sin clave.
+# Tipos de cambio: Frankfurter (frankfurter.dev).
+name: Forex
+
+on:
+  schedule:
+    - cron: "30 12 * * 1-5"   # 7:30 am en Bogotá, días hábiles
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/forex.yml"
+      - "datos/forex.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forex
+  cancel-in-progress: false
+
+jobs:
+  forex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar tipos de cambio
+        run: python datos/forex.py
+      - name: Guardar
+        run: |
+          git config user.name "jtrading-datos"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add datos/historico/forex
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Forex $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done

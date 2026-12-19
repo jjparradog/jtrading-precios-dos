@@ -26,3 +26,10 @@ Este repositorio no está afiliado a la Fed de Nueva York, a la Reserva Federal 
 recientes de la Superfinanciera (Colombia), la SEC y la CFTC (EE.UU.), la CNMV (España) y la ESMA
 (Unión Europea). Se leen una vez al día de sus páginas públicas, respetando robots.txt. Los
 avisos son de cada regulador; aquí solo se guarda el título y el enlace a la fuente.
+
+## Forex
+
+`datos/historico/forex/{PAR}.csv`: un tipo de cambio por día desde 2005 (EURUSD, GBPUSD, AUDUSD,
+USDJPY, USDCHF, USDCAD, USDMXN, USDBRL y USDCOP si está disponible), de Frankfurter
+(frankfurter.dev), que junta las tasas de referencia de bancos centrales. Sin clave. Es un
+precio por día, no velas. Tipos de cambio: Frankfurter (frankfurter.dev).
