@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-19T12:43:48+00:00",
+ "actualizado": "2026-12-19T13:08:57+00:00",
  "fuentes": {
   "superfinanciera": {
    "nombre": "Superfinanciera",
    "pais": "Colombia",
-   "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Publicaciones&id=10082419",
+   "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Publicaciones&id=10115711",
    "ok": false,
    "nota": "la página cargó pero no encontré avisos con fecha (pudo cambiar de diseño)"
   },
