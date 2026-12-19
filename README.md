@@ -1,4 +1,4 @@
-# jtrading_datos
+# jtrading-precios-dos
 
 Precios públicos de criptomonedas y dos series públicas de la Reserva Federal, bajados una vez al día por GitHub Actions.
 Aquí solo hay datos y el script corto que los baja: no hay estrategias, señales ni cuentas,
