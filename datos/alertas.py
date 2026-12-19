@@ -19,12 +19,12 @@ POR_FUENTE = 8
 
 FUENTES = [
     {"id": "superfinanciera", "nombre": "Superfinanciera", "pais": "Colombia",
-     "url": "https://www.superfinanciera.gov.co/publicaciones/10097510/sala-de-prensaadvertencias-y-medidas-administrativas-por-ejercicio-ilegal-de-actividad-financieraadvertencias-por-suplantacion-10097510/"},
+     "url": "https://www.superfinanciera.gov.co/loader.php?lServicio=Publicaciones&id=10082419"},
     {"id": "sec", "nombre": "SEC (investor.gov)", "pais": "EE.UU.",
      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins"},
     {"id": "cftc", "nombre": "CFTC", "pais": "EE.UU.",
      "url": "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/index.htm"},
-    {"id": "cnmv", "nombre": "CNMV", "pais": "España", "url": "https://www.cnmv.es/portal/advertencias?lang=es"},
+    {"id": "cnmv", "nombre": "CNMV", "pais": "España", "url": "https://www.cnmv.es/Portal/advertenciaslistado.aspx?tipoAdv=1"},
     {"id": "esma", "nombre": "ESMA", "pais": "Unión Europea",
      "url": "https://www.esma.europa.eu/investor-corner/warning-and-publications-investors"},
 ]
@@ -37,7 +37,9 @@ MESES = {m: i + 1 for i, ms in enumerate([
 NUM = re.compile(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d\d)\b")
 ISO = re.compile(r"\b(20\d\d)-(\d{2})-(\d{2})\b")
 TXT1 = re.compile(r"\b(\d{1,2})\s+(?:de\s+)?([a-záé]{3,10})\.?\s+(?:de\s+|del\s+)?(20\d\d)\b", re.I)
-TXT2 = re.compile(r"\b([a-z]{3,9})\.?\s+(\d{1,2}),?\s+(20\d\d)\b", re.I)
+TXT2 = re.compile(r"\b([a-z]{3,10})\.?\s+(\d{1,2}),?\s+(?:de\s+)?(20\d\d)\b", re.I)
+PEGADO = re.compile(r"([a-z\)])((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},\s+20\d\d)")
+RUTA_MES = re.compile(r"/(20\d\d)-(\d{2})/")
 
 
 def _fechas(texto):
@@ -106,6 +108,7 @@ class Lector(HTMLParser):
     def handle_data(self, data):
         if self.saltar:
             return
+        data = PEGADO.sub(r"\1 \2 · ", data)
         self.texto.append(data)
         if self.dentro is not None:
             self.dentro["txt"].append(data)
@@ -133,16 +136,28 @@ def extraer(pagina, base):
     vistos, out = set(), []
     for a in lec.enlaces:
         t = a["txt"]
-        if not (25 <= len(t) <= 260):
+        if len(t) < 25 or "?f%5B" in a["href"] or "?f[" in a["href"]:
             continue
         url = urljoin(base, a["href"])
         if urlparse(url).scheme not in ("http", "https") or dominio not in urlparse(url).netloc or url in vistos:
             continue
-        f = fecha_cercana(todo, a["pos"], a["pos"] + len(" ".join(t.split())))
-        if not f:
+        f = fecha_cercana(todo, a["pos"], a["pos"] + len(t))
+        titulo = t
+        dentro = _fechas(t)
+        if dentro and dentro[0][0] > 15:          # tarjeta larga: el título va antes de la fecha
+            titulo = t[:dentro[0][0]].rstrip(" ·–-")
+        m = RUTA_MES.search(url)                  # documentos con año y mes en la ruta (ESMA)
+        if m and (not f or f[:7] != f"{m.group(1)}-{m.group(2)}"):
+            if True:
+                f = f"{m.group(1)}-{m.group(2)}-01"
+                hoy = datetime.now(timezone.utc).date().isoformat()
+                if f > hoy:
+                    f = None
+        if not f or len(titulo) < 15:
             continue
+        titulo = re.sub(r"^\s*(Investor (Alerts|Bulletins)\s*)+", "", titulo).strip()
         vistos.add(url)
-        out.append({"fecha": f, "titulo": html.unescape(t)[:220], "url": url})
+        out.append({"fecha": f, "titulo": html.unescape(titulo)[:220], "url": url})
     out.sort(key=lambda x: x["fecha"], reverse=True)
     return out[:POR_FUENTE]
 
