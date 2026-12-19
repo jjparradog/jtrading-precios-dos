@@ -1,0 +1,47 @@
+{
+ "nota": "Monedas que se bajan y se evalúan. 'activa' false = no se baja. Velas de Coinbase (par contra USD).",
+ "monedas": [
+  {
+   "simbolo": "BTC",
+   "activa": true,
+   "coinbase_desde": "2015",
+   "nota": "la de referencia"
+  },
+  {
+   "simbolo": "ETH",
+   "activa": true,
+   "coinbase_desde": "2016",
+   "nota": ""
+  },
+  {
+   "simbolo": "XRP",
+   "activa": true,
+   "coinbase_desde": "2019",
+   "nota": "Coinbase la suspendió de enero de 2021 a julio de 2023: queda un hueco de dos años y medio en las velas"
+  },
+  {
+   "simbolo": "SOL",
+   "activa": true,
+   "coinbase_desde": "2021-06",
+   "nota": "historia más corta: sin datos de 2020"
+  },
+  {
+   "simbolo": "ADA",
+   "activa": true,
+   "coinbase_desde": "2021-03",
+   "nota": "historia más corta: sin datos de 2020"
+  },
+  {
+   "simbolo": "DOGE",
+   "activa": true,
+   "coinbase_desde": "2021-06",
+   "nota": "muy movida por noticias y redes; sin datos de 2020"
+  },
+  {
+   "simbolo": "LINK",
+   "activa": true,
+   "coinbase_desde": "2019-06",
+   "nota": "historia completa desde 2020"
+  }
+ ]
+}

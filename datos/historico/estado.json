@@ -1,0 +1,82 @@
+{
+ "ADA-USD 1d": {
+  "filas": 2101,
+  "hasta": "2026-12-17 00:00",
+  "ok": true
+ },
+ "ADA-USD 1h": {
+  "filas": 50848,
+  "hasta": "2026-12-18 15:00",
+  "ok": true
+ },
+ "BTC-USD 1d": {
+  "filas": 2543,
+  "hasta": "2026-12-17 00:00",
+  "ok": true
+ },
+ "BTC-USD 1h": {
+  "filas": 61048,
+  "hasta": "2026-12-18 15:00",
+  "ok": true
+ },
+ "DOGE-USD 1d": {
+  "filas": 2024,
+  "hasta": "2026-12-17 00:00",
+  "ok": true
+ },
+ "DOGE-USD 1h": {
+  "filas": 48664,
+  "hasta": "2026-12-18 15:00",
+  "ok": true
+ },
+ "ETH-USD 1d": {
+  "filas": 2543,
+  "hasta": "2026-12-17 00:00",
+  "ok": true
+ },
+ "ETH-USD 1h": {
+  "filas": 61048,
+  "hasta": "2026-12-18 15:00",
+  "ok": true
+ },
+ "FRED DTWEXBGS": {
+  "nota": "https://fred.stlouisfed.org/graph/fredgraph.csv -> TimeoutError",
+  "ok": false
+ },
+ "Fed NY EFFR": {
+  "filas": 1748,
+  "hasta": "2026-12-17",
+  "ok": true
+ },
+ "LINK-USD 1d": {
+  "filas": 2543,
+  "hasta": "2026-12-17 00:00",
+  "ok": true
+ },
+ "LINK-USD 1h": {
+  "filas": 61048,
+  "hasta": "2026-12-18 15:00",
+  "ok": true
+ },
+ "SOL-USD 1d": {
+  "filas": 2010,
+  "hasta": "2026-12-17 00:00",
+  "ok": true
+ },
+ "SOL-USD 1h": {
+  "filas": 48640,
+  "hasta": "2026-12-18 15:00",
+  "ok": true
+ },
+ "XRP-USD 1d": {
+  "filas": 2543,
+  "hasta": "2026-12-17 00:00",
+  "ok": true
+ },
+ "XRP-USD 1h": {
+  "filas": 61048,
+  "hasta": "2026-12-18 15:00",
+  "ok": true
+ },
+ "revisado": "2026-12-18T16:50Z"
+}

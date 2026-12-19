@@ -1,0 +1,41 @@
+# Baja precios públicos una vez al día y los guarda en este repo.
+# Sin cuentas, sin claves, sin estrategias.
+name: Precios diarios
+
+on:
+  schedule:
+    - cron: "15 11 * * *"   # 6:15 am en Bogotá
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/precios.yml"
+      - "datos/precios.py"
+      - "datos/monedas.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: precios
+  cancel-in-progress: false
+
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar velas
+        run: python datos/precios.py
+      - name: Guardar
+        run: |
+          git config user.name "jtrading-datos"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add datos/historico
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Precios $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
