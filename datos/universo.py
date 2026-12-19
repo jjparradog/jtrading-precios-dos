@@ -101,7 +101,7 @@ def main():
     en_universo = {u["id"] for u in universo}
     cand = [fila(c) for c in limpio[:TOP_TEND] if c["id"] not in en_universo
             and (c.get("market_cap") or 0) >= MIN_CAP_TEND and (c.get("total_volume") or 0) >= MIN_VOL_TEND
-            and c.get("price_change_percentage_30d_in_currency") is not None]
+            and (c.get("price_change_percentage_30d_in_currency") or 0) > 0]
     tendencia = []
     for t in sorted(cand, key=lambda x: -x["cambio_30d_pct"]):
         if len(tendencia) >= N_TEND:
