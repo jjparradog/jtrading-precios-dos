@@ -111,6 +111,20 @@ class Lector(HTMLParser):
             self.dentro["txt"].append(data)
 
 
+def depurar(pagina, base):
+    """Muestra en el registro qué enlaces vio el lector, para ajustar cuando una página cambia."""
+    lec = Lector()
+    lec.feed(pagina)
+    todo = "".join(lec.texto)
+    print(f"  [depurar] {len(pagina)} bytes, {len(lec.enlaces)} enlaces, {len(todo)} caracteres de texto")
+    largos = [a for a in lec.enlaces if len(a["txt"]) >= 25][:20]
+    for a in largos:
+        ctx = " ".join(todo[max(0, a["pos"] - 80): a["pos"] + len(a["txt"]) + 80].split())
+        print(f"  [depurar] {a['href'][:90]} | {ctx[:260]}")
+    if not largos:
+        print("  [depurar] inicio:", " ".join(pagina[:600].split()))
+
+
 def extraer(pagina, base):
     lec = Lector()
     lec.feed(pagina)
@@ -158,8 +172,10 @@ def main():
         try:
             if not permitido(f["url"]):
                 raise RuntimeError("robots.txt no permite leerla")
-            got = extraer(leer(f["url"]), f["url"])
+            pagina = leer(f["url"])
+            got = extraer(pagina, f["url"])
             if not got:
+                depurar(pagina, f["url"])
                 raise RuntimeError("la página cargó pero no encontré avisos con fecha (pudo cambiar de diseño)")
             for g in got:
                 items.append({**g, "fuente": f["nombre"], "pais": f["pais"]})
