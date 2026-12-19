@@ -33,3 +33,9 @@ avisos son de cada regulador; aquí solo se guarda el título y el enlace a la f
 USDJPY, USDCHF, USDCAD, USDMXN, USDBRL y USDCOP si está disponible), de Frankfurter
 (frankfurter.dev), que junta las tasas de referencia de bancos centrales. Sin clave. Es un
 precio por día, no velas. Tipos de cambio: Frankfurter (frankfurter.dev).
+
+## Stablecoins
+
+`datos/historico/stablecoins.json`: precio de USDT, USDC y FDUSD frente a 1 USD, capitalización,
+cambio de 24 horas y precio diario de los últimos 90 días, cada 6 horas. Sirve para ver si una
+stablecoin se separa del dólar. Datos de [CoinGecko](https://www.coingecko.com).

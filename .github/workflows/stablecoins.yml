@@ -1,0 +1,40 @@
+# Precios de stablecoins: CoinGecko (coingecko.com), API pública sin clave.
+# Precios de stablecoins: CoinGecko (coingecko.com), API pública sin clave.
+name: Stablecoins
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"   # cada 6 horas
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/stablecoins.yml"
+      - "datos/stablecoins.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stablecoins
+  cancel-in-progress: false
+
+jobs:
+  stablecoins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bajar precios de stablecoins
+        run: python datos/stablecoins.py
+      - name: Guardar
+        run: |
+          git config user.name "jtrading-datos"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add datos/historico/stablecoins.json
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Stablecoins $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
