@@ -1,0 +1,59 @@
+{
+ "actualizado": "2026-12-19T13:15:03+00:00",
+ "pares": {
+  "EURUSD": {
+   "ok": true,
+   "dias": 8023,
+   "desde": "2005-01-01",
+   "hasta": "2026-12-19"
+  },
+  "GBPUSD": {
+   "ok": true,
+   "dias": 8023,
+   "desde": "2005-01-01",
+   "hasta": "2026-12-19"
+  },
+  "AUDUSD": {
+   "ok": true,
+   "dias": 8023,
+   "desde": "2005-01-01",
+   "hasta": "2026-12-19"
+  },
+  "USDJPY": {
+   "ok": true,
+   "dias": 8023,
+   "desde": "2005-01-01",
+   "hasta": "2026-12-19"
+  },
+  "USDCHF": {
+   "ok": true,
+   "dias": 8023,
+   "desde": "2005-01-01",
+   "hasta": "2026-12-19"
+  },
+  "USDCAD": {
+   "ok": true,
+   "dias": 8023,
+   "desde": "2005-01-01",
+   "hasta": "2026-12-19"
+  },
+  "USDMXN": {
+   "ok": true,
+   "dias": 7136,
+   "desde": "2004-12-31",
+   "hasta": "2026-12-19"
+  },
+  "USDBRL": {
+   "ok": true,
+   "dias": 7308,
+   "desde": "2004-12-31",
+   "hasta": "2026-12-19"
+  },
+  "USDCOP": {
+   "ok": true,
+   "dias": 7273,
+   "desde": "2004-12-31",
+   "hasta": "2026-12-19"
+  }
+ }
+}
