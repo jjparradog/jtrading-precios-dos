@@ -1,42 +1,42 @@
 {
  "ADA-USD 1d": {
-  "filas": 2103,
-  "hasta": "2026-12-19 00:00",
+  "filas": 2104,
+  "hasta": "2026-12-20 00:00",
   "ok": true
  },
  "ADA-USD 1h": {
-  "filas": 50896,
-  "hasta": "2026-12-20 15:00",
+  "filas": 50924,
+  "hasta": "2026-12-21 19:00",
   "ok": true
  },
  "BTC-USD 1d": {
-  "filas": 2545,
-  "hasta": "2026-12-19 00:00",
+  "filas": 2546,
+  "hasta": "2026-12-20 00:00",
   "ok": true
  },
  "BTC-USD 1h": {
-  "filas": 61096,
-  "hasta": "2026-12-20 15:00",
+  "filas": 61124,
+  "hasta": "2026-12-21 19:00",
   "ok": true
  },
  "DOGE-USD 1d": {
-  "filas": 2026,
-  "hasta": "2026-12-19 00:00",
+  "filas": 2027,
+  "hasta": "2026-12-20 00:00",
   "ok": true
  },
  "DOGE-USD 1h": {
-  "filas": 48712,
-  "hasta": "2026-12-20 15:00",
+  "filas": 48740,
+  "hasta": "2026-12-21 19:00",
   "ok": true
  },
  "ETH-USD 1d": {
-  "filas": 2545,
-  "hasta": "2026-12-19 00:00",
+  "filas": 2546,
+  "hasta": "2026-12-20 00:00",
   "ok": true
  },
  "ETH-USD 1h": {
-  "filas": 61096,
-  "hasta": "2026-12-20 15:00",
+  "filas": 61124,
+  "hasta": "2026-12-21 19:00",
   "ok": true
  },
  "FRED DTWEXBGS": {
@@ -44,39 +44,39 @@
   "ok": false
  },
  "Fed NY EFFR": {
-  "filas": 1748,
-  "hasta": "2026-12-17",
+  "filas": 1749,
+  "hasta": "2026-12-18",
   "ok": true
  },
  "LINK-USD 1d": {
-  "filas": 2545,
-  "hasta": "2026-12-19 00:00",
+  "filas": 2546,
+  "hasta": "2026-12-20 00:00",
   "ok": true
  },
  "LINK-USD 1h": {
-  "filas": 61096,
-  "hasta": "2026-12-20 15:00",
+  "filas": 61124,
+  "hasta": "2026-12-21 19:00",
   "ok": true
  },
  "SOL-USD 1d": {
-  "filas": 2012,
-  "hasta": "2026-12-19 00:00",
+  "filas": 2013,
+  "hasta": "2026-12-20 00:00",
   "ok": true
  },
  "SOL-USD 1h": {
-  "filas": 48688,
-  "hasta": "2026-12-20 15:00",
+  "filas": 48716,
+  "hasta": "2026-12-21 19:00",
   "ok": true
  },
  "XRP-USD 1d": {
-  "filas": 2545,
-  "hasta": "2026-12-19 00:00",
+  "filas": 2546,
+  "hasta": "2026-12-20 00:00",
   "ok": true
  },
  "XRP-USD 1h": {
-  "filas": 61096,
-  "hasta": "2026-12-20 15:00",
+  "filas": 61124,
+  "hasta": "2026-12-21 19:00",
   "ok": true
  },
- "revisado": "2026-12-20T16:11Z"
+ "revisado": "2026-12-21T20:17Z"
 }
