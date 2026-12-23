@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T10:51Z",
+ "actualizado": "2026-12-23T18:11Z",
  "comision_tomador": {
   "binance": 0.001,
   "okx": 0.001,
@@ -25,228 +25,60 @@
    "100": {
     "compra": "kucoin",
     "venta": "mexc",
-    "neto_usdt": 0.078,
-    "neto_pct": 0.078,
-    "diferencia_bruta_pct": 0.233
+    "neto_usdt": -0.103,
+    "neto_pct": -0.103,
+    "diferencia_bruta_pct": 0.047
    },
    "500": {
     "compra": "kucoin",
     "venta": "mexc",
-    "neto_usdt": 0.381,
-    "neto_pct": 0.076,
-    "diferencia_bruta_pct": 0.233
+    "neto_usdt": -0.516,
+    "neto_pct": -0.103,
+    "diferencia_bruta_pct": 0.047
    },
    "1000": {
     "compra": "kucoin",
     "venta": "mexc",
-    "neto_usdt": 0.754,
-    "neto_pct": 0.075,
-    "diferencia_bruta_pct": 0.233
+    "neto_usdt": -1.033,
+    "neto_pct": -0.103,
+    "diferencia_bruta_pct": 0.047
    }
   },
   "ETH": {
    "exchanges": 10,
    "100": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": -0.018,
-    "neto_pct": -0.018,
-    "diferencia_bruta_pct": 0.132
+    "compra": "mexc",
+    "venta": "gate",
+    "neto_usdt": -0.124,
+    "neto_pct": -0.124,
+    "diferencia_bruta_pct": 0.026
    },
    "500": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": -0.091,
-    "neto_pct": -0.018,
-    "diferencia_bruta_pct": 0.132
+    "compra": "mexc",
+    "venta": "gate",
+    "neto_usdt": -0.621,
+    "neto_pct": -0.124,
+    "diferencia_bruta_pct": 0.026
    },
    "1000": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": -0.182,
-    "neto_pct": -0.018,
-    "diferencia_bruta_pct": 0.132
+    "compra": "mexc",
+    "venta": "gate",
+    "neto_usdt": -1.242,
+    "neto_pct": -0.124,
+    "diferencia_bruta_pct": 0.026
    }
   },
   "SOL": {
    "exchanges": 9,
    "100": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": -0.099,
-    "neto_pct": -0.099,
-    "diferencia_bruta_pct": 0.051
-   },
-   "500": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": -0.535,
-    "neto_pct": -0.107,
-    "diferencia_bruta_pct": 0.051
-   },
-   "1000": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": -1.187,
-    "neto_pct": -0.119,
-    "diferencia_bruta_pct": 0.051
-   }
-  },
-  "XRP": {
-   "exchanges": 10,
-   "100": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": -0.006,
-    "neto_pct": -0.006,
-    "diferencia_bruta_pct": 0.144
-   },
-   "500": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": -0.029,
-    "neto_pct": -0.006,
-    "diferencia_bruta_pct": 0.144
-   },
-   "1000": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": -0.13,
-    "neto_pct": -0.013,
-    "diferencia_bruta_pct": 0.144
-   }
-  },
-  "DOGE": {
-   "exchanges": 9,
-   "100": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": 0.572,
-    "neto_pct": 0.572,
-    "diferencia_bruta_pct": 0.747
-   },
-   "500": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": 2.181,
-    "neto_pct": 0.436,
-    "diferencia_bruta_pct": 0.747
-   },
-   "1000": {
-    "compra": "mexc",
-    "venta": "kucoin",
-    "neto_usdt": 1.925,
-    "neto_pct": 0.193,
-    "diferencia_bruta_pct": 0.747
-   }
-  },
-  "ADA": {
-   "exchanges": 9,
-   "100": {
-    "compra": "mexc",
-    "venta": "gate",
-    "neto_usdt": -0.197,
-    "neto_pct": -0.197,
-    "diferencia_bruta_pct": -0.047
-   },
-   "500": {
-    "compra": "mexc",
-    "venta": "gate",
-    "neto_usdt": -1.006,
-    "neto_pct": -0.201,
-    "diferencia_bruta_pct": -0.047
-   },
-   "1000": {
-    "compra": "binance",
-    "venta": "mexc",
-    "neto_usdt": -2.283,
-    "neto_pct": -0.228,
-    "diferencia_bruta_pct": -0.078
-   }
-  },
-  "TRX": {
-   "exchanges": 7,
-   "100": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": -0.15,
-    "neto_pct": -0.15,
-    "diferencia_bruta_pct": 0.0
-   },
-   "500": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": -0.772,
-    "neto_pct": -0.154,
-    "diferencia_bruta_pct": 0.0
-   },
-   "1000": {
     "compra": "bitget",
     "venta": "mexc",
-    "neto_usdt": -1.64,
-    "neto_pct": -0.164,
-    "diferencia_bruta_pct": -0.014
-   }
-  },
-  "LTC": {
-   "exchanges": 8,
-   "100": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": 0.112,
-    "neto_pct": 0.112,
-    "diferencia_bruta_pct": 0.263
-   },
-   "500": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": 0.511,
-    "neto_pct": 0.102,
-    "diferencia_bruta_pct": 0.263
-   },
-   "1000": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": 0.858,
-    "neto_pct": 0.086,
-    "diferencia_bruta_pct": 0.263
-   }
-  },
-  "LINK": {
-   "exchanges": 9,
-   "100": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": -0.094,
-    "neto_pct": -0.094,
-    "diferencia_bruta_pct": 0.087
-   },
-   "500": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": -0.537,
-    "neto_pct": -0.107,
-    "diferencia_bruta_pct": 0.087
-   },
-   "1000": {
-    "compra": "kucoin",
-    "venta": "mexc",
-    "neto_usdt": -1.232,
-    "neto_pct": -0.123,
-    "diferencia_bruta_pct": 0.087
-   }
-  },
-  "AVAX": {
-   "exchanges": 9,
-   "100": {
-    "compra": "binance",
-    "venta": "mexc",
     "neto_usdt": -0.15,
     "neto_pct": -0.15,
     "diferencia_bruta_pct": 0.0
    },
    "500": {
-    "compra": "binance",
+    "compra": "bitget",
     "venta": "mexc",
     "neto_usdt": -0.75,
     "neto_pct": -0.15,
@@ -255,8 +87,176 @@
    "1000": {
     "compra": "binance",
     "venta": "mexc",
-    "neto_usdt": -1.534,
-    "neto_pct": -0.153,
+    "neto_usdt": -1.499,
+    "neto_pct": -0.15,
+    "diferencia_bruta_pct": 0.0
+   }
+  },
+  "XRP": {
+   "exchanges": 10,
+   "100": {
+    "compra": "mexc",
+    "venta": "kucoin",
+    "neto_usdt": -0.046,
+    "neto_pct": -0.046,
+    "diferencia_bruta_pct": 0.104
+   },
+   "500": {
+    "compra": "mexc",
+    "venta": "kucoin",
+    "neto_usdt": -0.233,
+    "neto_pct": -0.047,
+    "diferencia_bruta_pct": 0.104
+   },
+   "1000": {
+    "compra": "mexc",
+    "venta": "kucoin",
+    "neto_usdt": -0.554,
+    "neto_pct": -0.055,
+    "diferencia_bruta_pct": 0.104
+   }
+  },
+  "DOGE": {
+   "exchanges": 9,
+   "100": {
+    "compra": "htx",
+    "venta": "mexc",
+    "neto_usdt": -0.107,
+    "neto_pct": -0.107,
+    "diferencia_bruta_pct": 0.182
+   },
+   "500": {
+    "compra": "okx",
+    "venta": "mexc",
+    "neto_usdt": -0.648,
+    "neto_pct": -0.13,
+    "diferencia_bruta_pct": 0.02
+   },
+   "1000": {
+    "compra": "okx",
+    "venta": "mexc",
+    "neto_usdt": -1.296,
+    "neto_pct": -0.13,
+    "diferencia_bruta_pct": 0.02
+   }
+  },
+  "ADA": {
+   "exchanges": 9,
+   "100": {
+    "compra": "gate",
+    "venta": "mexc",
+    "neto_usdt": -0.197,
+    "neto_pct": -0.197,
+    "diferencia_bruta_pct": -0.047
+   },
+   "500": {
+    "compra": "gate",
+    "venta": "mexc",
+    "neto_usdt": -1.035,
+    "neto_pct": -0.207,
+    "diferencia_bruta_pct": -0.047
+   },
+   "1000": {
+    "compra": "binance",
+    "venta": "mexc",
+    "neto_usdt": -2.289,
+    "neto_pct": -0.229,
+    "diferencia_bruta_pct": -0.079
+   }
+  },
+  "TRX": {
+   "exchanges": 7,
+   "100": {
+    "compra": "mexc",
+    "venta": "gate",
+    "neto_usdt": -0.15,
+    "neto_pct": -0.15,
+    "diferencia_bruta_pct": 0.0
+   },
+   "500": {
+    "compra": "mexc",
+    "venta": "gate",
+    "neto_usdt": -0.75,
+    "neto_pct": -0.15,
+    "diferencia_bruta_pct": 0.0
+   },
+   "1000": {
+    "compra": "mexc",
+    "venta": "gate",
+    "neto_usdt": -1.5,
+    "neto_pct": -0.15,
+    "diferencia_bruta_pct": 0.0
+   }
+  },
+  "LTC": {
+   "exchanges": 8,
+   "100": {
+    "compra": "kucoin",
+    "venta": "mexc",
+    "neto_usdt": 0.444,
+    "neto_pct": 0.444,
+    "diferencia_bruta_pct": 0.595
+   },
+   "500": {
+    "compra": "kucoin",
+    "venta": "mexc",
+    "neto_usdt": 2.22,
+    "neto_pct": 0.444,
+    "diferencia_bruta_pct": 0.595
+   },
+   "1000": {
+    "compra": "kucoin",
+    "venta": "mexc",
+    "neto_usdt": 4.364,
+    "neto_pct": 0.436,
+    "diferencia_bruta_pct": 0.595
+   }
+  },
+  "LINK": {
+   "exchanges": 9,
+   "100": {
+    "compra": "kucoin",
+    "venta": "mexc",
+    "neto_usdt": 0.005,
+    "neto_pct": 0.005,
+    "diferencia_bruta_pct": 0.155
+   },
+   "500": {
+    "compra": "kucoin",
+    "venta": "mexc",
+    "neto_usdt": 0.025,
+    "neto_pct": 0.005,
+    "diferencia_bruta_pct": 0.155
+   },
+   "1000": {
+    "compra": "kucoin",
+    "venta": "mexc",
+    "neto_usdt": 0.019,
+    "neto_pct": 0.002,
+    "diferencia_bruta_pct": 0.155
+   }
+  },
+  "AVAX": {
+   "exchanges": 9,
+   "100": {
+    "compra": "mexc",
+    "venta": "gate",
+    "neto_usdt": -0.15,
+    "neto_pct": -0.15,
+    "diferencia_bruta_pct": 0.0
+   },
+   "500": {
+    "compra": "mexc",
+    "venta": "gate",
+    "neto_usdt": -0.789,
+    "neto_pct": -0.158,
+    "diferencia_bruta_pct": 0.0
+   },
+   "1000": {
+    "compra": "mexc",
+    "venta": "okx",
+    "neto_usdt": -1.646,
+    "neto_pct": -0.165,
     "diferencia_bruta_pct": 0.0
    }
   }
