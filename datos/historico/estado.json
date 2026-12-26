@@ -1,42 +1,42 @@
 {
  "ADA-USD 1d": {
-  "filas": 2108,
-  "hasta": "2026-12-24 00:00",
+  "filas": 2109,
+  "hasta": "2026-12-25 00:00",
   "ok": true
  },
  "ADA-USD 1h": {
-  "filas": 51017,
-  "hasta": "2026-12-25 16:00",
+  "filas": 51040,
+  "hasta": "2026-12-26 15:00",
   "ok": true
  },
  "BTC-USD 1d": {
-  "filas": 2550,
-  "hasta": "2026-12-24 00:00",
+  "filas": 2551,
+  "hasta": "2026-12-25 00:00",
   "ok": true
  },
  "BTC-USD 1h": {
-  "filas": 61217,
-  "hasta": "2026-12-25 16:00",
+  "filas": 61240,
+  "hasta": "2026-12-26 15:00",
   "ok": true
  },
  "DOGE-USD 1d": {
-  "filas": 2031,
-  "hasta": "2026-12-24 00:00",
+  "filas": 2032,
+  "hasta": "2026-12-25 00:00",
   "ok": true
  },
  "DOGE-USD 1h": {
-  "filas": 48833,
-  "hasta": "2026-12-25 16:00",
+  "filas": 48856,
+  "hasta": "2026-12-26 15:00",
   "ok": true
  },
  "ETH-USD 1d": {
-  "filas": 2550,
-  "hasta": "2026-12-24 00:00",
+  "filas": 2551,
+  "hasta": "2026-12-25 00:00",
   "ok": true
  },
  "ETH-USD 1h": {
-  "filas": 61217,
-  "hasta": "2026-12-25 16:00",
+  "filas": 61240,
+  "hasta": "2026-12-26 15:00",
   "ok": true
  },
  "FRED DTWEXBGS": {
@@ -49,34 +49,34 @@
   "ok": true
  },
  "LINK-USD 1d": {
-  "filas": 2550,
-  "hasta": "2026-12-24 00:00",
+  "filas": 2551,
+  "hasta": "2026-12-25 00:00",
   "ok": true
  },
  "LINK-USD 1h": {
-  "filas": 61217,
-  "hasta": "2026-12-25 16:00",
+  "filas": 61240,
+  "hasta": "2026-12-26 15:00",
   "ok": true
  },
  "SOL-USD 1d": {
-  "filas": 2017,
-  "hasta": "2026-12-24 00:00",
+  "filas": 2018,
+  "hasta": "2026-12-25 00:00",
   "ok": true
  },
  "SOL-USD 1h": {
-  "filas": 48809,
-  "hasta": "2026-12-25 16:00",
+  "filas": 48832,
+  "hasta": "2026-12-26 15:00",
   "ok": true
  },
  "XRP-USD 1d": {
-  "filas": 2550,
-  "hasta": "2026-12-24 00:00",
+  "filas": 2551,
+  "hasta": "2026-12-25 00:00",
   "ok": true
  },
  "XRP-USD 1h": {
-  "filas": 61217,
-  "hasta": "2026-12-25 16:00",
+  "filas": 61240,
+  "hasta": "2026-12-26 15:00",
   "ok": true
  },
- "revisado": "2026-12-25T17:46Z"
+ "revisado": "2026-12-26T16:55Z"
 }
