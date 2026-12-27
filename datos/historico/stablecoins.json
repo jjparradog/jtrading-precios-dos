@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-27T13:03:32+00:00",
+ "actualizado": "2026-12-27T22:09:30+00:00",
  "fuente": "CoinGecko",
  "monedas": {
   "USDT": {
    "simbolo": "USDT",
    "emisor": "Tether",
    "reservas": "https://tether.to/en/transparency/",
-   "precio": 0.999439,
-   "capitalizacion": 169832134623.10272,
-   "cambio_24h_pct": 0.01761063155241974,
-   "hora": "2026-12-27T13:03+00:00",
+   "precio": 0.999468,
+   "capitalizacion": 169837123235.25583,
+   "cambio_24h_pct": 0.0077941401804374755,
+   "hora": "2026-12-27T22:09+00:00",
    "serie": [
     [
      "2026-09-29",
@@ -373,7 +373,7 @@
     ],
     [
      "2026-12-27",
-     0.99944
+     0.99947
     ]
    ],
    "desvio_max_90d_pct": 0.181
@@ -382,10 +382,10 @@
    "simbolo": "USDC",
    "emisor": "Circle",
    "reservas": "https://www.circle.com/transparency",
-   "precio": 0.999728,
-   "capitalizacion": 69322914401.26895,
-   "cambio_24h_pct": 0.007496614465400475,
-   "hora": "2026-12-27T13:03+00:00",
+   "precio": 0.999681,
+   "capitalizacion": 69348695624.96143,
+   "cambio_24h_pct": -0.0003997423932204891,
+   "hora": "2026-12-27T22:09+00:00",
    "serie": [
     [
      "2026-09-29",
@@ -749,7 +749,7 @@
     ],
     [
      "2026-12-27",
-     0.99973
+     0.99968
     ]
    ],
    "desvio_max_90d_pct": 0.098
@@ -758,10 +758,10 @@
    "simbolo": "FDUSD",
    "emisor": "First Digital",
    "reservas": "https://firstdigitallabs.com/transparency",
-   "precio": 0.99649,
-   "capitalizacion": 252642168.0004937,
-   "cambio_24h_pct": -0.13538228766136795,
-   "hora": "2026-12-27T13:03+00:00",
+   "precio": 0.996815,
+   "capitalizacion": 252728985.13108644,
+   "cambio_24h_pct": -0.10143238050167772,
+   "hora": "2026-12-27T22:09+00:00",
    "serie": [
     [
      "2026-09-29",
@@ -1125,7 +1125,7 @@
     ],
     [
      "2026-12-27",
-     0.99648
+     0.99685
     ]
    ],
    "desvio_max_90d_pct": 0.877
