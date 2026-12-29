@@ -1,59 +1,59 @@
 {
- "actualizado": "2026-12-28T22:58:02+00:00",
+ "actualizado": "2026-12-29T20:26:04+00:00",
  "pares": {
   "EURUSD": {
    "ok": true,
-   "dias": 8032,
+   "dias": 8033,
    "desde": "2005-01-01",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   },
   "GBPUSD": {
    "ok": true,
-   "dias": 8032,
+   "dias": 8033,
    "desde": "2005-01-01",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   },
   "AUDUSD": {
    "ok": true,
-   "dias": 7484,
+   "dias": 7485,
    "desde": "2005-01-01",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   },
   "USDJPY": {
    "ok": true,
-   "dias": 8032,
+   "dias": 8033,
    "desde": "2005-01-01",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   },
   "USDCHF": {
    "ok": true,
-   "dias": 7486,
+   "dias": 7487,
    "desde": "2004-12-31",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   },
   "USDCAD": {
    "ok": true,
-   "dias": 8032,
+   "dias": 8033,
    "desde": "2005-01-01",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   },
   "USDMXN": {
    "ok": true,
-   "dias": 6597,
+   "dias": 6598,
    "desde": "2004-12-31",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   },
   "USDBRL": {
    "ok": true,
-   "dias": 7317,
+   "dias": 7318,
    "desde": "2004-12-31",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   },
   "USDCOP": {
    "ok": true,
-   "dias": 7282,
+   "dias": 7283,
    "desde": "2004-12-31",
-   "hasta": "2026-12-28"
+   "hasta": "2026-12-29"
   }
  }
 }
