@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T18:57:20+00:00",
+ "actualizado": "2026-12-31T19:20:10+00:00",
  "fuentes": {
   "superfinanciera": {
    "nombre": "Superfinanciera",
@@ -27,7 +27,7 @@
    "pais": "España",
    "url": "https://www.cnmv.es/Portal/advertenciaslistado.aspx?tipoAdv=1",
    "ok": false,
-   "nota": "RemoteDisconnected"
+   "nota": "la página cargó pero no encontré avisos con fecha (pudo cambiar de diseño)"
   },
   "esma": {
    "nombre": "ESMA",
