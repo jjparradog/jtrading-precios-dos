@@ -1,42 +1,42 @@
 {
  "ADA-USD 1d": {
-  "filas": 2114,
-  "hasta": "2026-12-30 00:00",
+  "filas": 2115,
+  "hasta": "2026-12-31 00:00",
   "ok": true
  },
  "ADA-USD 1h": {
-  "filas": 51162,
-  "hasta": "2026-12-31 17:00",
+  "filas": 51186,
+  "hasta": "2027-01-01 17:00",
   "ok": true
  },
  "BTC-USD 1d": {
-  "filas": 2556,
-  "hasta": "2026-12-30 00:00",
+  "filas": 2557,
+  "hasta": "2026-12-31 00:00",
   "ok": true
  },
  "BTC-USD 1h": {
-  "filas": 61362,
-  "hasta": "2026-12-31 17:00",
+  "filas": 61386,
+  "hasta": "2027-01-01 17:00",
   "ok": true
  },
  "DOGE-USD 1d": {
-  "filas": 2037,
-  "hasta": "2026-12-30 00:00",
+  "filas": 2038,
+  "hasta": "2026-12-31 00:00",
   "ok": true
  },
  "DOGE-USD 1h": {
-  "filas": 48978,
-  "hasta": "2026-12-31 17:00",
+  "filas": 49002,
+  "hasta": "2027-01-01 17:00",
   "ok": true
  },
  "ETH-USD 1d": {
-  "filas": 2556,
-  "hasta": "2026-12-30 00:00",
+  "filas": 2557,
+  "hasta": "2026-12-31 00:00",
   "ok": true
  },
  "ETH-USD 1h": {
-  "filas": 61362,
-  "hasta": "2026-12-31 17:00",
+  "filas": 61386,
+  "hasta": "2027-01-01 17:00",
   "ok": true
  },
  "FRED DTWEXBGS": {
@@ -49,34 +49,34 @@
   "ok": true
  },
  "LINK-USD 1d": {
-  "filas": 2556,
-  "hasta": "2026-12-30 00:00",
+  "filas": 2557,
+  "hasta": "2026-12-31 00:00",
   "ok": true
  },
  "LINK-USD 1h": {
-  "filas": 61362,
-  "hasta": "2026-12-31 17:00",
+  "filas": 61386,
+  "hasta": "2027-01-01 17:00",
   "ok": true
  },
  "SOL-USD 1d": {
-  "filas": 2023,
-  "hasta": "2026-12-30 00:00",
+  "filas": 2024,
+  "hasta": "2026-12-31 00:00",
   "ok": true
  },
  "SOL-USD 1h": {
-  "filas": 48954,
-  "hasta": "2026-12-31 17:00",
+  "filas": 48978,
+  "hasta": "2027-01-01 17:00",
   "ok": true
  },
  "XRP-USD 1d": {
-  "filas": 2556,
-  "hasta": "2026-12-30 00:00",
+  "filas": 2557,
+  "hasta": "2026-12-31 00:00",
   "ok": true
  },
  "XRP-USD 1h": {
-  "filas": 61362,
-  "hasta": "2026-12-31 17:00",
+  "filas": 61386,
+  "hasta": "2027-01-01 17:00",
   "ok": true
  },
- "revisado": "2026-12-31T18:45Z"
+ "revisado": "2027-01-01T18:55Z"
 }
